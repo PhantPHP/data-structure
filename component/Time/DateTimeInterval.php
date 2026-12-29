@@ -8,7 +8,7 @@ use Phant\DataStructure\Time\DateTime;
 use Phant\DataStructure\Time\Duration;
 use Phant\Error\NotCompliant;
 
-class DateTimeInterval extends \DateInterval
+class DateTimeInterval
 {
     public readonly ?Duration $duration;
 
@@ -24,8 +24,6 @@ class DateTimeInterval extends \DateInterval
         }
 
         $this->duration = ($this->from && $this->to) ? new Duration($this->to->getTimestamp() - $this->from->getTimestamp()) : null;
-
-        parent::__construct('PT' . ($this->duration?->value ?? 0) . 'S');
     }
 
     public function isBefore(
