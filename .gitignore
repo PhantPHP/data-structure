@@ -12,3 +12,4 @@ vendor/*
 .php-cs-fixer.cache
 docker/
 .vscode
+docker-compose.yml
