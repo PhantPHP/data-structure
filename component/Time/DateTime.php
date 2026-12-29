@@ -39,7 +39,7 @@ class DateTime extends \DateTimeImmutable
         $this->format = $format;
 
         parent::__construct(
-            $dateTime->format('Y-m-d H:i:s.u'),
+            $dateTime->format('Y-m-d H:i:s'),
             $dateTime->getTimezone()
         );
     }
