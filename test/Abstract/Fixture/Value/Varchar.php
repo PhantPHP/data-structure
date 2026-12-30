@@ -6,5 +6,12 @@ namespace Test\Abstract\Fixture\Value;
 
 class Varchar extends \Phant\DataStructure\Abstract\Value\Varchar
 {
-    public const PATTERN = '/^[a-zA-Z !]{2,}$/';
+    public function __construct(
+        $value
+    ) {
+        parent::__construct(
+            $value,
+            '/^[a-zA-Z !]{2,}$/'
+        );
+    }
 }
