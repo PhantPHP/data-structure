@@ -13,12 +13,6 @@ abstract class Decimal
         public readonly float $value,
         public readonly ?Range $range = null
     ) {
-        if ($range?->min !== null && $value < $range->min) {
-            throw new NotCompliant('Min value : ' . $range->min);
-        }
-
-        if ($range?->max !== null && $value > $range->max) {
-            throw new NotCompliant('Max value : ' . $range->max);
-        }
+        $range?->check($value);
     }
 }
