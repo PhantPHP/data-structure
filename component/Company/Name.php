@@ -13,6 +13,6 @@ class Name extends \Phant\DataStructure\Abstract\Value\Varchar
     ) {
         $name = trim($name);
 
-        parent::__construct($name);
+        parent::__construct($name, self::PATTERN);
     }
 }

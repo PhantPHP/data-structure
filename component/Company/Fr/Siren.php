@@ -20,7 +20,7 @@ class Siren extends \Phant\DataStructure\Abstract\Value\Varchar
             throw new NotCompliant('Siren : ' . $siren);
         }
 
-        parent::__construct($siren);
+        parent::__construct($siren, self::PATTERN);
     }
 
     public static function luhnCheck(

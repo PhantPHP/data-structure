@@ -14,6 +14,6 @@ class UserName extends \Phant\DataStructure\Abstract\Value\Varchar
         $userName = preg_replace('/ /', '', $userName);
         $userName = strtolower($userName);
 
-        parent::__construct($userName);
+        parent::__construct($userName, self::PATTERN);
     }
 }

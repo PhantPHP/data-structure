@@ -21,7 +21,7 @@ class Uuid extends \Phant\DataStructure\Abstract\Value\Varchar
             throw new NotCompliant();
         }
 
-        parent::__construct($uuid);
+        parent::__construct($uuid, self::PATTERN);
     }
 
     public static function generate(
