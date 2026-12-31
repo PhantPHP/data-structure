@@ -17,7 +17,7 @@ class EmailAddress extends \Phant\DataStructure\Abstract\Value\Varchar
         $emailAddress = preg_replace('/ /', '', $emailAddress);
         $emailAddress = strtolower($emailAddress);
 
-        parent::__construct($emailAddress);
+        parent::__construct($emailAddress, self::PATTERN);
     }
 
     public function getUserName(

@@ -22,7 +22,7 @@ class Siret extends \Phant\DataStructure\Abstract\Value\Varchar
             throw new NotCompliant('Siret : ' . $siret);
         }
 
-        parent::__construct($siret);
+        parent::__construct($siret, self::PATTERN);
     }
 
     public function getSiren(

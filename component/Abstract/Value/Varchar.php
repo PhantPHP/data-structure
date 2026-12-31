@@ -8,12 +8,11 @@ use Phant\Error\NotCompliant;
 
 abstract class Varchar
 {
-    public const PATTERN = null;
-
     public function __construct(
-        public readonly string $value
+        public readonly string $value,
+        public readonly ?string $pattern = null
     ) {
-        if (defined(get_class($this) . '::PATTERN') && static::PATTERN && !preg_match(static::PATTERN, $value)) {
+        if ($pattern !== null && !preg_match($pattern, $value)) {
             throw new NotCompliant('Value : ' . $value);
         }
     }

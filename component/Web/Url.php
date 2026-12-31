@@ -20,7 +20,7 @@ class Url extends \Phant\DataStructure\Abstract\Value\Varchar
     public function __construct(
         string $url
     ) {
-        parent::__construct($url);
+        parent::__construct($url, self::PATTERN);
 
         $this->decompose();
     }

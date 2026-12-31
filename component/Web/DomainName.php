@@ -14,7 +14,7 @@ class DomainName extends \Phant\DataStructure\Abstract\Value\Varchar
         $domainName = preg_replace('/ /', '', $domainName);
         $domainName = strtolower($domainName);
 
-        parent::__construct($domainName);
+        parent::__construct($domainName, self::PATTERN);
     }
 
     public function getName(

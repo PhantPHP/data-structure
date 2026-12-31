@@ -17,6 +17,6 @@ class NumeroDepartement extends \Phant\DataStructure\Abstract\Value\Varchar
         }
         $numero = strtoupper($numero);
 
-        parent::__construct($numero);
+        parent::__construct($numero, self::PATTERN);
     }
 }

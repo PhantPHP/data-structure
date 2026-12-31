@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Test\Time;
 
+use Phant\DataStructure\Range\DateTime as Range;
 use Phant\DataStructure\Time\DateTimeInterval;
 use Phant\Error\NotCompliant;
 
@@ -260,5 +261,29 @@ final class DateTimeIntervalTest extends \PHPUnit\Framework\TestCase
             '1970-01-01 00:00:00',
             '1954-06-07 12:34:56'
         );
+    }
+
+    public function testWithinRange(): void
+    {
+        $range = new Range('2000-01-01', '2010-01-01');
+        $interval = DateTimeInterval::make('2001-01-01 00:00:00', '2009-01-01 00:00:00', $range);
+
+        $this->assertSame($range, $interval->range);
+    }
+
+    public function testFromBelowMin(): void
+    {
+        $this->expectException(NotCompliant::class);
+        $this->expectExceptionMessage('Min value : 2000-01-01 00:00:00');
+
+        DateTimeInterval::make('1999-12-31 23:59:59', '2009-01-01 00:00:00', new Range('2000-01-01', '2010-01-01'));
+    }
+
+    public function testToAboveMax(): void
+    {
+        $this->expectException(NotCompliant::class);
+        $this->expectExceptionMessage('Max value : 2010-01-01 00:00:00');
+
+        DateTimeInterval::make('2001-01-01 00:00:00', '2010-01-01 00:00:01', new Range('2000-01-01', '2010-01-01'));
     }
 }

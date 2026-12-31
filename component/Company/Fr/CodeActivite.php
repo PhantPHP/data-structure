@@ -18,6 +18,6 @@ class CodeActivite extends \Phant\DataStructure\Abstract\Value\Varchar
             $code = substr($code, 0, 2) . '.' . substr($code, 2, 5);
         }
 
-        parent::__construct($code);
+        parent::__construct($code, self::PATTERN);
     }
 }

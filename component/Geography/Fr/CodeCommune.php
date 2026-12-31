@@ -16,7 +16,7 @@ class CodeCommune extends \Phant\DataStructure\Abstract\Value\Varchar
             $code = str_pad($code, 5, '0', STR_PAD_LEFT);
         }
 
-        parent::__construct($code);
+        parent::__construct($code, self::PATTERN);
     }
 
     public function getNumeroDepartement(

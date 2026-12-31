@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Test\Time;
 
+use Phant\DataStructure\Range\DateTime as Range;
 use Phant\DataStructure\Time\DateTime;
 use Phant\Error\NotCompliant;
 
@@ -169,5 +170,57 @@ final class DateTimeTest extends \PHPUnit\Framework\TestCase
         $result = $this->fixture->isAfter('1954-06-07 12:34:55', strict: false);
         $this->assertIsBool($result);
         $this->assertEquals(true, $result);
+    }
+
+    public function testWithinRange(): void
+    {
+        $range = new Range('2000-01-01', '2010-01-01');
+        $dateTime = new DateTime('2005-06-01 12:00:00', range: $range);
+
+        $this->assertSame($range, $dateTime->range);
+    }
+
+    public function testEqualToBounds(): void
+    {
+        $range = new Range('2000-01-01', '2010-01-01');
+
+        $this->assertEquals('2000-01-01 00:00:00', (string)new DateTime('2000-01-01 00:00:00', range: $range));
+        $this->assertEquals('2010-01-01 00:00:00', (string)new DateTime('2010-01-01 00:00:00', range: $range));
+    }
+
+    public function testBelowMin(): void
+    {
+        $this->expectException(NotCompliant::class);
+        $this->expectExceptionMessage('Min value : 2000-01-01 00:00:00');
+
+        new DateTime('1999-12-31 23:59:59', range: new Range('2000-01-01', '2010-01-01'));
+    }
+
+    public function testAboveMax(): void
+    {
+        $this->expectException(NotCompliant::class);
+        $this->expectExceptionMessage('Max value : 2010-01-01 00:00:00');
+
+        new DateTime('2010-01-01 00:00:01', range: new Range('2000-01-01', '2010-01-01'));
+    }
+
+    public function testWithoutRange(): void
+    {
+        $this->assertNull((new DateTime('2000-01-01'))->range);
+    }
+
+    public function testMicrosecondsIgnoredOnBounds(): void
+    {
+        $dateTime = new DateTime('2010-01-01 00:00:00.5', range: new Range(null, '2010-01-01'));
+
+        $this->assertEquals('2010-01-01 00:00:00', (string)$dateTime);
+    }
+
+    public function testDateRangeAllowsWholeDay(): void
+    {
+        $range = new \Phant\DataStructure\Range\Date(null, '2000-12-31');
+        $dateTime = new DateTime('2000-12-31 12:00:00', range: $range);
+
+        $this->assertEquals('2000-12-31 12:00:00', (string)$dateTime);
     }
 }

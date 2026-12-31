@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Phant\DataStructure\Time;
 
+use Phant\DataStructure\Range\DateTime as Range;
 use Phant\Error\NotCompliant;
 
 class DateTime extends \DateTimeImmutable
@@ -11,11 +12,13 @@ class DateTime extends \DateTimeImmutable
     public readonly int $time;
     public readonly string $date;
     public readonly ?string $format;
+    public readonly ?Range $range;
 
     public function __construct(
         int|string $date,
         string $format = 'Y-m-d H:i:s',
-        ?\DateTimeZone $timezone = null
+        ?\DateTimeZone $timezone = null,
+        ?Range $range = null
     ) {
         $dateTime = null;
         if (is_int($date)) {
@@ -34,6 +37,10 @@ class DateTime extends \DateTimeImmutable
         }
 
         $dateTime = static::resetPrecision($dateTime);
+
+        $range?->check($dateTime);
+
+        $this->range = $range;
         $this->date = $dateTime->format($format);
         $this->time = $dateTime->getTimestamp();
         $this->format = $format;
@@ -59,7 +66,7 @@ class DateTime extends \DateTimeImmutable
         bool $strict = true
     ): bool {
         if (is_string($date) || is_int($date)) {
-            $date = new static($date);
+            $date = static::resetPrecision(new self($date));
         }
 
         $current = static::resetPrecision($this);
@@ -71,7 +78,7 @@ class DateTime extends \DateTimeImmutable
         string|int|self $date
     ): bool {
         if (is_string($date) || is_int($date)) {
-            $date = new static($date);
+            $date = static::resetPrecision(new self($date));
         }
 
         if ($date != static::resetPrecision($this)) {
@@ -90,7 +97,7 @@ class DateTime extends \DateTimeImmutable
         bool $strict = true
     ): bool {
         if (is_string($date) || is_int($date)) {
-            $date = new static($date);
+            $date = static::resetPrecision(new self($date));
         }
 
         $current = static::resetPrecision($this);
