@@ -12,6 +12,10 @@ class Decimal
         public readonly ?float $min = null,
         public readonly ?float $max = null,
     ) {
+        if($min === null && $max === null){
+            throw new NotCompliant('min or max must be defined');
+        }
+
         if ($min !== null && $max !== null && $min > $max) {
             throw new NotCompliant('min must be below or equal to max');
         }
