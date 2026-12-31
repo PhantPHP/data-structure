@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Test\Time;
 
+use Phant\DataStructure\Range\Date as Range;
 use Phant\DataStructure\Time\Date;
+use Test\Time\Fixture\BoundedDate;
 use Phant\Error\NotCompliant;
 
 final class DateTest extends \PHPUnit\Framework\TestCase
@@ -178,5 +180,66 @@ final class DateTest extends \PHPUnit\Framework\TestCase
         $result = $this->fixture->isAfter('1954-06-06', strict: false);
         $this->assertIsBool($result);
         $this->assertEquals(true, $result);
+    }
+
+    public function testBelowMin(): void
+    {
+        $this->expectException(NotCompliant::class);
+        $this->expectExceptionMessage('Min value : 1900-01-01');
+
+        new Date('1899-12-31', range: new Range('1900-01-01'));
+    }
+
+    public function testAboveMax(): void
+    {
+        $this->expectException(NotCompliant::class);
+        $this->expectExceptionMessage('Max value : 2000-12-31');
+
+        new Date('2001-01-01', range: new Range(null, '2000-12-31'));
+    }
+
+    public function testTimeIgnoredOnBounds(): void
+    {
+        $date = new Date('2000-12-31 23:00:00', range: new Range(null, '2000-12-31'));
+
+        $this->assertEquals('2000-12-31', (string)$date);
+    }
+
+    public function testNowWithinNowRange(): void
+    {
+        $date = new Date('now', range: new Range(null, 'now'));
+
+        $this->assertInstanceOf(Date::class, $date);
+    }
+
+    public function testBoundedSubclassCompareOutOfRange(): void
+    {
+        $date = new BoundedDate('1950-01-01');
+
+        $this->assertTrue($date->isAfter('1800-01-01'));
+        $this->assertTrue($date->isBefore('2050-01-01'));
+        $this->assertFalse($date->isCurrent('1800-01-01'));
+    }
+
+    public function testBoundedSubclassOutOfRange(): void
+    {
+        $this->expectException(NotCompliant::class);
+        $this->expectExceptionMessage('Min value : 1900-01-01');
+
+        new BoundedDate('1899-12-31');
+    }
+
+    public function testOtherTimezoneOnMaxBound(): void
+    {
+        $date = new Date('2000-12-31', timezone: new \DateTimeZone('America/New_York'), range: new Range(null, '2000-12-31'));
+
+        $this->assertEquals('2000-12-31', (string)$date);
+    }
+
+    public function testOtherTimezoneOnMinBound(): void
+    {
+        $date = new Date('1900-01-01', timezone: new \DateTimeZone('Asia/Tokyo'), range: new Range('1900-01-01'));
+
+        $this->assertEquals('1900-01-01', (string)$date);
     }
 }

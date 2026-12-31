@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Test\Time;
 
+use Phant\DataStructure\Range\Date as Range;
 use Phant\DataStructure\Time\DateInterval;
 use Phant\DataStructure\Time\Duration;
 use Phant\Error\NotCompliant;
@@ -147,5 +148,42 @@ final class DateIntervalTest extends \PHPUnit\Framework\TestCase
             '1970-01-01',
             '1954-06-07'
         );
+    }
+
+    public function testWithinRange(): void
+    {
+        $range = new Range('1950-01-01', '1980-12-31');
+        $interval = DateInterval::make('1954-06-07', '1970-01-01', $range);
+
+        $this->assertSame($range, $interval->range);
+    }
+
+    public function testFromBelowMin(): void
+    {
+        $this->expectException(NotCompliant::class);
+        $this->expectExceptionMessage('Min value : 1950-01-01');
+
+        DateInterval::make('1949-12-31', '1970-01-01', new Range('1950-01-01', '1980-12-31'));
+    }
+
+    public function testToAboveMax(): void
+    {
+        $this->expectException(NotCompliant::class);
+        $this->expectExceptionMessage('Max value : 1980-12-31');
+
+        DateInterval::make('1954-06-07', '1981-01-01', new Range('1950-01-01', '1980-12-31'));
+    }
+
+    public function testOpenSideIgnored(): void
+    {
+        $range = new Range('1950-01-01', '1980-12-31');
+
+        $this->assertNull(DateInterval::make(null, '1970-01-01', $range)->from);
+        $this->assertNull(DateInterval::make('1954-06-07', null, $range)->to);
+    }
+
+    public function testWithoutRange(): void
+    {
+        $this->assertNull($this->fixture->range);
     }
 }
